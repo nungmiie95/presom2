@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>แนวข้อสอบสังคมศึกษา ม.2 - ฝึกทำก่อนสอบ</title>
+    <style>
+        /* --- CSS: Friendly & Responsive Design --- */
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;600&display=swap');
+
+        :root {
+            --primary-color: #4A90E2; /* Soft Blue */
+            --secondary-color: #50E3C2; /* Soft Green */
+            --accent-color: #FF9F43; /* Orange for emphasis */
+            --text-color: #333;
+            --bg-color: #F3F8FF;
+            --white: #ffffff;
+            --correct-bg: #D4EDDA;
+            --correct-text: #155724;
+            --wrong-bg: #F8D7DA;
+            --wrong-text: #721C24;
+            --border-radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--white);
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        main {
+            flex: 1;
+            padding: 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Card Container */
+        .card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+            width: 100%;
+            max-width: 300px;
+            margin: 10px auto;
+            text-align: center;
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        .btn:hover {
+            background-color: #357ABD;
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        /* Quiz Layout */
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #2c3e50;
+        }
+
+        .options-grid {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1.1rem;
+        }
+
+        .option-label:hover {
+            border-color: var(--primary-color);
+            background-color: #f9fcff;
+        }
+
+        .option-label input {
+            margin-right: 15px;
+            transform: scale(1.5); /* Bigger radio button */
+        }
+
+        /* Feedback Section */
+        .feedback {
+            margin-top: 1.5rem;
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            display: none; /* Hidden by default */
+        }
+
+        .feedback.correct {
+            background-color: var(--correct-bg);
+            color: var(--correct-text);
+            border: 1px solid #c3e6cb;
+            display: block;
+        }
+
+        .feedback.wrong {
+            background-color: var(--wrong-bg);
+            color: var(--wrong-text);
+            border: 1px solid #f5c6cb;
+            display: block;
+        }
+
+        .explanation {
+            margin-top: 10px;
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            background-color: #e0e0e0;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+            height: 10px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background-color: var(--secondary-color);
+            border-radius: 50px;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Part 2: Matching */
+        .matching-item {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .matching-item select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        /* Part 3: Textarea */
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: var(--border-radius);
+            font-family: 'Sarabun', sans-serif;
+            font-size: 1rem;
+            resize: vertical;
+        }
+
+        /* Utility Classes */
+        .hidden {
+            display: none !important;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #eee;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-bottom: 10px;
+            color: #666;
+        }
+
+        /* Animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.4rem; }
+            .card { padding: 1.5rem; }
+            .question-text { font-size: 1.1rem; }
+            .btn { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>แนวข้อสอบกลางภาคสังคมศึกษา ม.2</h1>
+        <p style="font-size: 1.1rem; margin-bottom: 5px;">รายวิชา สังคมศึกษา (ส22103)</p>
+        <p style="font-size: 0.9rem; opacity: 0.9;">เศรษฐศาสตร์ | ผู้บริโภค | ระบบเศรษฐกิจ</p>
+    </header>
+
+    <main>
+        <!-- 1. Intro Page -->
+        <div id="intro-page" class="card text-center">
+            <h2 style="margin-bottom: 1rem; color: var(--primary-color);">ยินดีต้อนรับนักเรียนทุกคน!</h2>
+            <p style="margin-bottom: 1.5rem; font-size: 1.1rem;">
+                เว็บไซต์นี้สร้างขึ้นเพื่อช่วยให้เรา <b>"ซ้อมมือก่อนลงสนามจริง"</b><br>
+                ไม่ต้องกลัวผิด เพราะที่นี่มีเฉลยและคำอธิบายให้ทุกข้อ<br>
+                ค่อยๆ ทำ ค่อยๆ จำ แล้วเราจะเก่งขึ้นแน่นอน!
+            </p>
+            <div style="background: #FFF3CD; padding: 1rem; border-radius: 8px; margin-bottom: 2rem;">
+                <strong>📌 คำแนะนำ:</strong><br>
+                1. ปรนัย 30 ข้อ (รู้ผลทันที)<br>
+                2. จับคู่ 10 ข้อ<br>
+                3. อัตนัย 1 ข้อ (ฝึกเขียน)
+            </div>
+            <button class="btn" onclick="app.startQuiz()">เริ่มทำแนวข้อสอบ 🚀</button>
+        </div>
+
+        <!-- 2. MCQ Section -->
+        <div id="mcq-page" class="card hidden">
+            <div class="progress-container">
+                <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <span class="tag">ตอนที่ 1: ปรนัย</span>
+                <span id="question-count" style="font-weight: bold; color: var(--primary-color);">ข้อที่ 1/30</span>
+            </div>
+            
+            <div id="question-container">
+                <!-- Question content will be injected here -->
+            </div>
+
+            <div id="feedback-container" class="feedback">
+                <!-- Feedback text -->
+            </div>
+
+            <div class="text-center" style="margin-top: 1.5rem;">
+                <button id="next-btn" class="btn hidden" onclick="app.nextQuestion()">ข้อต่อไป ➜</button>
+            </div>
+        </div>
+
+        <!-- 3. Matching Section -->
+        <div id="matching-page" class="card hidden">
+            <span class="tag">ตอนที่ 2: จับคู่คำศัพท์</span>
+            <!-- Removed H2 as requested -->
+            <p style="margin-bottom: 1rem; font-size: 0.9rem; color: #666;">(เลือกคำตอบจากรายการ แล้วกดปุ่มตรวจคำตอบ)</p>
+            
+            <div id="matching-container">
+                <!-- Matching items injected here -->
+            </div>
+
+            <div id="matching-feedback" class="feedback"></div>
+
+            <div class="text-center">
+                <button id="check-matching-btn" class="btn" onclick="app.checkMatching()">ตรวจคำตอบ ✅</button>
+                <button id="next-to-essay-btn" class="btn hidden" onclick="app.goToEssay()">ไปทำตอนต่อไป ➜</button>
+            </div>
+        </div>
+
+        <!-- 4. Essay Section -->
+        <div id="essay-page" class="card hidden">
+            <span class="tag">ตอนที่ 3: อัตนัย</span>
+            <h2 class="question-text">คำถามชวนคิด (เขียนตอบ)</h2>
+            <p style="margin-bottom: 1.5rem;">"ถ้านักเรียนมีเงินมาโรงเรียนวันละ 100 บาท นักเรียนจะนำหลัก 'เศรษฐกิจพอเพียง' มาใช้ในการใช้จ่ายอย่างไร ให้มีเงินเหลือเก็บ?"</p>
+            
+            <textarea id="essay-answer" placeholder="พิมพ์คำตอบของนักเรียนที่นี่... (เช่น แบ่งเงินเป็นส่วนๆ, จดบัญชีรายรับรายจ่าย)"></textarea>
+
+            <!-- Hint Section (Added) -->
+            <div id="essay-hint-box" class="feedback" style="background-color: #FFF3CD; color: #856404; border: 1px solid #FFEeba; display: none;">
+                <strong>🤫 คำใบ้ช่วยคิด:</strong>
+                <ul style="margin-left: 20px; margin-top: 5px; font-size: 0.95rem;">
+                    <li>ลองนึกถึงการแบ่งเงิน 100 บาท ออกเป็นส่วนๆ (เช่น ค่ากิน, ค่าของใช้, เงินเก็บ)</li>
+                    <li>หลักเศรษฐกิจพอเพียงสอนให้เรา "มีเหตุผล" ในการซื้อของ และ "มีภูมิคุ้มกัน" (เงินสำรอง)</li>
+                    <li>การจดบันทึกรายรับ-รายจ่าย ก็ช่วยได้นะ</li>
+                </ul>
+            </div>
+
+            <div id="essay-feedback" class="feedback" style="background-color: #E2E8F0; color: #333; border: 1px solid #cbd5e0;">
+                <strong>💡 แนวคำตอบตัวอย่าง:</strong>
+                <p style="margin-top: 0.5rem;">
+                    "หนูจะแบ่งเงิน 100 บาทออกเป็นส่วนๆ ค่ะ เช่น 
+                    1. <b>ค่าอาหารกลางวัน/น้ำ</b> 50 บาท (พอกินอิ่ม)
+                    2. <b>ค่าอุปกรณ์การเรียน/งานกลุ่ม</b> 30 บาท (เผื่อฉุกเฉิน)
+                    3. <b>เงินออม</b> 20 บาท (หยอดกระปุกทุกวัน) 
+                    <br>และจะจดบันทึกว่าใช้อะไรไปบ้าง ซื้อเฉพาะสิ่งที่จำเป็น ไม่ซื้อของฟุ่มเฟือยตามเพื่อนค่ะ"
+                </p>
+                <p style="margin-top: 10px; font-size: 0.9rem; color: #555;">(คำตอบไม่จำเป็นต้องเหมือนตามนี้ ขอแค่มีการวางแผนและเหตุผลที่ดี ครูให้คะแนนหมดครับ!)</p>
+            </div>
+
+            <div class="text-center" style="margin-top: 1.5rem;">
+                <button id="hint-btn" class="btn btn-outline" onclick="app.toggleHint()" style="margin-bottom: 10px;">ขอดูคำใบ้ 🤫</button>
+                <button id="show-essay-guide-btn" class="btn" onclick="app.showEssayGuide()">ส่งคำตอบ & ดูเฉลย</button>
+                <button id="finish-btn" class="btn hidden" onclick="app.finishQuiz()">ดูสรุปผลคะแนน 🏆</button>
+            </div>
+        </div>
+
+        <!-- 5. Summary Page -->
+        <div id="summary-page" class="card hidden text-center">
+            <h2 style="color: var(--primary-color); margin-bottom: 1rem;">เก่งมาก! ทำครบทุกข้อแล้ว 🎉</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem;">
+                คะแนนรวมช่วงปรนัยและจับคู่ได้<br>
+                <span id="final-score" style="font-size: 3rem; font-weight: bold; color: var(--accent-color);">0</span> 
+                <span style="font-size: 1.5rem;">/ 40 คะแนน</span>
+            </p>
+            
+            <p id="encouragement-text" style="margin-bottom: 2rem; color: #555;">
+                <!-- Text changes based on score -->
+            </p>
+
+            <button class="btn" onclick="location.reload()">เริ่มทำใหม่เพื่อทบทวน 🔄</button>
+        </div>
+    </main>
+
+    <footer style="text-align: center; padding: 1rem; color: #888; font-size: 0.8rem;">
+        พัฒนาโดย ครูนทีธร เหล่าโสด ครู โรงเรียนบ้านนาดินดำ
+    </footer>
+
+    <script>
+        // --- DATA: Content from DOCX ---
+        const mcqData = [
+            { q: "1. วิชา \"เศรษฐศาสตร์\" เรียนเกี่ยวกับเรื่องอะไรเป็นสำคัญ?", options: ["การหาเงินให้รวยที่สุด", "การจัดสรรทรัพยากรที่มีจำกัด ให้พอกับความต้องการ", "การเมืองและการปกครองประเทศ", "การขุดค้นหาซากไดโนเสาร์"], answer: 1, explain: "จำง่ายๆ: เศรษฐศาสตร์ คือการบริหาร 'ทรัพยากรที่มีน้อย' ให้พอกับ 'ความต้องการที่มีไม่จำกัด'" },
+            { q: "2. ปัญหาพื้นฐานทางเศรษฐกิจเกิดขึ้นเพราะสิ่งใดไม่สัมพันธ์กัน?", options: ["ความต้องการของคนมีน้อย แต่สินค้ามีมาก", "ความต้องการของคนมีไม่จำกัด แต่ทรัพยากรมีจำกัด", "รัฐบาลมีเงินเยอะ แต่ประชาชนไม่มีเงิน", "พ่อค้าอยากขายของ แต่ลูกค้าไม่อยากซื้อ"], answer: 1, explain: "ปัญหาเกิดจาก 'ความอยากได้' ของมนุษย์มีไม่สิ้นสุด แต่ 'ของ/ทรัพยากร' ที่จะเอามาทำมีจำกัดจ้ะ" },
+            { q: "3. \"ป้าแดงขายข้าวแกง\" ป้าแดงถือเป็นปัจจัยการผลิตข้อใด?", options: ["ที่ดิน", "แรงงาน", "ทุน", "ผู้ประกอบการ"], answer: 3, explain: "ผู้รวบรวมวัตถุดิบ เงิน และแรงงานมาผลิตสินค้า เรียกว่า 'ผู้ประกอบการ' (เหมือนเจ้าของธุรกิจ)" },
+            { q: "4. ในทางเศรษฐศาสตร์ \"ทุน\" หมายถึงข้อใด?", options: ["เงินสดในกระเป๋า", "เงินฝากในธนาคาร", "เครื่องจักรและอุปกรณ์ที่ใช้ผลิตสินค้า", "โบนัสที่จ่ายให้พนักงาน"], answer: 2, explain: "ระวังโดนหลอก! ในวิชาเศรษฐศาสตร์ 'ทุน' ไม่ใช่เงิน แต่คือ เครื่องมือ, เครื่องจักร, โรงงาน ที่ใช้ผลิตของ" },
+            { q: "5. ข้อใด **ไม่ใช่** ปัจจัยการผลิตสินค้า?", options: ["ที่ดิน", "ทุน", "แรงงาน", "กำไร"], answer: 3, explain: "ปัจจัยการผลิตมี 4 อย่าง: ที่ดิน, ทุน, แรงงาน, ผู้ประกอบการ (ส่วน 'กำไร' คือผลตอบแทน)" },
+            { q: "6. การนำ \"เทคโนโลยี\" มาใช้ในการผลิต มีผลดีอย่างไร?", options: ["ผลิตสินค้าได้เร็วขึ้นและจำนวนมากขึ้น", "สินค้ามีราคาแพงขึ้นมาก", "ทำให้คนงานขี้เกียจ", "สินค้าขายไม่ออก"], answer: 0, explain: "เทคโนโลยีช่วยให้เราทำงานได้ไวขึ้น ได้ของเยอะขึ้น (เพิ่มผลผลิต)" },
+            { q: "7. ข้อใดคือการเพิ่มมูลค่าสินค้า (Value Added) ที่ดีที่สุด?", options: ["ขายกล้วยหวีละ 20 บาท เท่าเดิม", "นำกล้วยมาแปรรูปใส่กล่องสวยงาม ขายได้ราคาแพงขึ้น", "ประกาศขึ้นราคาสินค้าทันที", "ลดปริมาณสินค้าลงแต่ขายราคาเดิม"], answer: 1, explain: "การแปรรูปหรือทำบรรจุภัณฑ์ให้สวยงาม ช่วยให้ขายได้ราคาดีขึ้น เรียกว่าการเพิ่มมูลค่า" },
+            { q: "8. \"ทางสายกลาง\" สอดคล้องกับหลักปรัชญาของเศรษฐกิจพอเพียงข้อใด?", options: ["ความพอประมาณ", "ความรอบรู้", "ความซื่อสัตย์", "การแข่งขัน"], answer: 0, explain: "ทางสายกลาง คือ ไม่ตึงเกินไป ไม่หย่อนเกินไป ตรงกับคำว่า 'ความพอประมาณ'" },
+            { q: "9. ข้อใดคือความหมายของ \"ความมีภูมิคุ้มกันในตัวที่ดี\"?", options: ["ฉีดวัคซีนป้องกันโรคครบถ้วน", "มีเงินเก็บและเตรียมพร้อมรับมือกับความเปลี่ยนแปลง", "ไม่คบค้าสมาคมกับใคร", "ซื้อของตุนไว้เยอะๆ เพราะกลัวของหมด"], answer: 1, explain: "ภูมิคุ้มกันในเศรษฐกิจพอเพียง คือ การเตรียมพร้อมรับมือความเสี่ยง (เช่น มีเงินสำรองเผื่อตกงาน)" },
+            { q: "10. การทำเกษตรทฤษฎีใหม่ ให้แบ่งพื้นที่ออกเป็น 4 ส่วน ส่วนใดมีพื้นที่น้อยที่สุด (10%)?", options: ["แหล่งน้ำ", "นาข้าว", "พืชสวน/พืชไร่", "ที่อยู่อาศัยและเลี้ยงสัตว์"], answer: 3, explain: "สูตรคือ 30:30:30:10 -> ส่วนที่น้อยที่สุด 10% คือ ที่อยู่อาศัย" },
+            { q: "11. เด็กชายแดง ใช้เงินเก่งมาก ได้มาเท่าไหร่ใช้หมด แดงขาดคุณธรรมข้อใด?", options: ["ความขยัน", "ความซื่อสัตย์", "ความประหยัดและอดออม", "ความกล้าหาญ"], answer: 2, explain: "ใช้หมดไม่เหลือเก็บ แปลว่าขาดความประหยัดและอดออมนะ" },
+            { q: "12. หลักปรัชญาของเศรษฐกิจพอเพียง สอนให้เราดำเนินชีวิตแบบใด?", options: ["รวยเร็วที่สุดเท่าที่จะทำได้", "พึ่งพาตนเองได้ ไม่เบียดเบียนผู้อื่น", "แข่งขันกันเอาชนะคนอื่น", "ประหยัดจนไม่ยอมใช้เงินเลย"], answer: 1, explain: "หัวใจสำคัญคือ พึ่งพาตัวเองได้ ยืนได้ด้วยลำแข้งของตัวเอง" },
+            { q: "13. สิทธิของผู้บริโภคตามกฎหมายมีกี่ข้อ?", options: ["3 ข้อ", "4 ข้อ", "5 ข้อ", "6 ข้อ"], answer: 2, explain: "จำให้แม่น! สิทธิผู้บริโภคสากลมี 5 ข้อ" },
+            { q: "14. ถ้านักเรียนซื้อขนมมาแล้วพบว่าขนมหมดอายุ ควรทำอย่างไรเป็นอันดับแรก?", options: ["ทิ้งถังขยะไปเลย", "แจ้งร้านค้าขอเปลี่ยนสินค้าหรือขอเงินคืน", "โพสต์ด่าลงเฟซบุ๊ก", "กินๆ ไปเถอะ ไม่เป็นไรหรอก"], answer: 1, explain: "รักษาสิทธิของเราก่อน คือนำของไปเปลี่ยนหรือขอเงินคืนจากร้านค้า" },
+            { q: "15. \"ฉลากสินค้า\" ต้องบอกข้อมูลอะไรบ้าง จึงจะปลอดภัยต่อผู้บริโภค?", options: ["วันหมดอายุ และส่วนประกอบ", "ชื่อเจ้าของโรงงาน", "เบอร์โทรศัพท์พนักงานขาย", "ประวัติความเป็นมาของบริษัท"], answer: 0, explain: "สิ่งที่สำคัญต่อความปลอดภัยที่สุดคือ วันหมดอายุ และส่วนประกอบ (เผื่อแพ้)" },
+            { q: "16. ข้อใดเป็นการละเมิด \"สิทธิที่จะได้รับความปลอดภัย\"?", options: ["แม่ค้าพูดจาไม่ไพเราะ", "ครีมทาหน้ามีสารปรอทผสมอยู่ ทำให้หน้าพัง", "ร้านค้าไม่ยอมลดราคา", "สินค้าหมดสต็อก"], answer: 1, explain: "สินค้าอันตราย ใส่สารเคมีต้องห้าม คือละเมิดความปลอดภัย" },
+            { q: "17. หน่วยงานใดที่มีหน้าที่คุ้มครองผู้บริโภคโดยตรง?", options: ["อย. (อาหารและยา)", "สคบ. (คุ้มครองผู้บริโภค)", "สตง. (ตรวจเงินแผ่นดิน)", "ถูกทั้งข้อ ก และ ข"], answer: 3, explain: "ทั้ง อย. (ดูเรื่องยา/อาหาร) และ สคบ. (ดูภาพรวม) ช่วยคุ้มครองเราทั้งคู่" },
+            { q: "18. สายด่วน สคบ. ร้องเรียนเรื่องสินค้าไม่เป็นธรรม คือเบอร์อะไร?", options: ["191", "1112", "1166", "1555"], answer: 2, explain: "จำว่า: 1166 สคบ. (สิบเอ็ด-หก-หก)" },
+            { q: "19. ร้านค้าติดป้ายราคาชัดเจน เป็นการเคารพสิทธิข้อใด?", options: ["สิทธิที่จะได้รับข่าวสาร", "สิทธิที่จะได้รับความปลอดภัย", "สิทธิที่จะได้รับความพึงพอใจ", "สิทธิที่จะได้รับค่าชดเชย"], answer: 0, explain: "ราคาคือ 'ข้อมูลข่าวสาร' ที่ผู้ซื้อต้องรู้เพื่อตัดสินใจ" },
+            { q: "20. \"ห้ามผูกขาดสินค้า\" หมายความว่าอย่างไร?", options: ["ห้ามขายสินค้าชนิดเดียวในตลาด", "ห้ามไม่ให้มีผู้ขายเพียงรายเดียว เพื่อให้ผู้ซื้อมีทางเลือก", "ห้ามใช้เชือกผูกมัดสินค้า", "ห้ามขายสินค้าแพงเกินไป"], answer: 1, explain: "ผูกขาด คือขายอยู่คนเดียว กำหนดราคายังไงก็ได้ ซึ่งไม่ดีต่อผู้ซื้อ เราจึงต้องการให้มีคนขายหลายๆ คน" },
+            { q: "21. ระบบเศรษฐกิจแบบ \"ทุนนิยม\" มีลักษณะเด่นอย่างไร?", options: ["รัฐบาลเป็นเจ้าของทุกอย่าง", "เอกชนเป็นเจ้าของทรัพย์สิน มีเสรีภาพเต็มที่", "รัฐบาลและเอกชนช่วยกัน", "เน้นแจกของฟรี"], answer: 1, explain: "ทุนนิยม = เอกชนเป็นใหญ่ มีเสรีภาพในการค้าขาย เป็นเจ้าของทรัพย์สินได้เอง" },
+            { q: "22. ข้อดีของระบบเศรษฐกิจแบบทุนนิยม คือ?", options: ["สินค้ามีให้เลือกหลากหลาย แข่งขันกัน", "ทุกคนรวยเท่ากัน", "รัฐบาลคุมราคาง่าย", "ไม่มีคนตกงาน"], answer: 0, explain: "เพราะเอกชนแข่งกันขาย ผู้ซื้อเลยมีของให้เลือกเยอะ คุณภาพก็แข่งกันให้ดีขึ้น" },
+            { q: "23. ระบบเศรษฐกิจแบบ \"สังคมนิยม\" เน้นเรื่องใด?", options: ["กำไรสูงสุด", "ความร่ำรวยของเอกชน", "ความเท่าเทียมกัน รัฐเป็นเจ้าของปัจจัยการผลิต", "การค้าระหว่างประเทศ"], answer: 2, explain: "สังคมนิยม = เน้นส่วนรวม ความเท่าเทียม รัฐบาลจะเป็นเจ้าของกิจการใหญ่ๆ เอง" },
+            { q: "24. ประเทศไทย ใช้ระบบเศรษฐกิจแบบใด?", options: ["ทุนนิยม 100%", "สังคมนิยมคอมมิวนิสต์", "แบบผสม (รัฐทำบางอย่าง เอกชนทำบางอย่าง)", "แบบสหกรณ์"], answer: 2, explain: "ไทยใช้แบบ 'ผสม' คือเอกชนค้าขายได้ แต่รัฐก็ดูแลสาธารณูปโภค (ไฟฟ้า/ประปา) ด้วย" },
+            { q: "25. ในระบบเศรษฐกิจแบบผสม รัฐบาลมักดำเนินการเรื่องใด?", options: ["ขายก๋วยเตี๋ยว", "สร้างถนน ไฟฟ้า ประปา (สาธารณูปโภค)", "ผลิตเสื้อผ้าแฟชั่น", "เปิดร้านสะดวกซื้อ"], answer: 1, explain: "รัฐจะทำสิ่งที่จำเป็นต่อประชาชนทุกคน เช่น ถนน น้ำ ไฟ" },
+            { q: "26. การแข่งขันทางการค้า ส่งผลดีต่อผู้บริโภคอย่างไร?", options: ["ของราคาแพงขึ้น", "สินค้าคุณภาพแย่ลง", "ได้ซื้อสินค้าคุณภาพดี ในราคาที่ถูกลง", "หาซื้อของยากขึ้น"], answer: 2, explain: "ยิ่งแข่งกันเยอะ ผู้ขายยิ่งต้องลดราคาและทำของให้ดีเพื่อเรียกลูกค้า เราเลยได้ประโยชน์" },
+            { q: "27. \"สหกรณ์\" มีจุดมุ่งหมายเพื่ออะไร?", options: ["ช่วยเหลือสมาชิก ไม่เน้นกำไรสูงสุด", "แข่งขันกับห้างสรรพสินค้า", "หาเสียงทางการเมือง", "ปล่อยเงินกู้ดอกเบี้ยโหด"], answer: 0, explain: "สหกรณ์ คือการรวมกลุ่มเพื่อ 'ช่วยกันเอง' ในหมู่สมาชิก ไม่ได้เน้นรวยหรือกำไรสูงสุด" },
+            { q: "28. หากนักเรียนอยากลงทุนขายลูกชิ้นทอด \"แรงงาน\" คือใคร?", options: ["กระทะและตะหลิว", "คนทอดลูกชิ้น", "ลูกชิ้นและน้ำจิ้ม", "รถเข็นขายของ"], answer: 1, explain: "แรงงาน คือ คนที่ใช้กำลังกายและสมองในการทำงาน (ในที่นี้คือคนทอด)" },
+            { q: "29. การปลูกพืชสวนครัวไว้กินเอง ตรงกับหลักการใด?", options: ["การตลาดนำการผลิต", "เศรษฐกิจพอเพียง", "การค้าเสรี", "การผูกขาดทางการค้า"], answer: 1, explain: "ปลูกไว้กินเอง ลดรายจ่าย พึ่งพาตนเองได้ คือหัวใจของเศรษฐกิจพอเพียง" },
+            { q: "30. ข้อใดเป็นการลงทุนที่มีความเสี่ยงต่ำที่สุด?", options: ["ซื้อหวย", "เล่นหุ้น", "ฝากเงินธนาคาร", "ปล่อยกู้ให้เพื่อน"], answer: 2, explain: "ฝากธนาคารเงินต้นไม่หาย (แต่อาจได้ดอกเบี้ยน้อย) ถือว่าเสี่ยงต่ำสุดในตัวเลือกนี้" }
+        ];
+
+        const matchingData = [
+            { id: 1, text: "ผู้รวบรวม ที่ดิน แรงงาน ทุน มาผลิตสินค้า", answer: "C" },
+            { id: 2, text: "เครื่องจักร อุปกรณ์ เครื่องมือต่างๆ", answer: "A" },
+            { id: 3, text: "ผู้ใช้กำลังกายและสติปัญญาทำงาน", answer: "B" },
+            { id: 4, text: "เกษตรทฤษฎีใหม่ (แบ่งพื้นที่ 30:30:30:10)", answer: "D" },
+            { id: 5, text: "รู้จักประมาณตน มีเหตุผล มีภูมิคุ้มกัน", answer: "E" },
+            { id: 6, text: "หน่วยงานที่รับเรื่องร้องเรียนจากผู้บริโภค", answer: "F" },
+            { id: 7, text: "สิทธิที่จะได้รับข้อมูลสินค้าที่ถูกต้อง", answer: "G" },
+            { id: 8, text: "ระบบที่เอกชนมีสิทธิ์เป็นเจ้าของทรัพย์สิน", answer: "H" },
+            { id: 9, text: "ระบบที่รัฐบาลเป็นเจ้าของกิจการเกือบทั้งหมด", answer: "I" },
+            { id: 10, text: "สิ่งที่ได้รับตอบแทนจากการทำงาน (แรงงาน)", answer: "J" }
+        ];
+
+        const matchingOptions = [
+            { val: "A", text: "ก. ทุน" },
+            { val: "B", text: "ข. แรงงาน" },
+            { val: "C", text: "ค. ผู้ประกอบการ" },
+            { val: "D", text: "ง. เกษตรทฤษฎีใหม่" },
+            { val: "E", text: "จ. เศรษฐกิจพอเพียง" },
+            { val: "F", text: "ฉ. สคบ." },
+            { val: "G", text: "ช. สิทธิได้รับข่าวสาร" },
+            { val: "H", text: "ซ. ทุนนิยม" },
+            { val: "I", text: "ฌ. สังคมนิยม" },
+            { val: "J", text: "ญ. ค่าจ้าง" }
+        ];
+
+        // --- APP LOGIC ---
+        const app = {
+            currentQIndex: 0,
+            score: 0,
+            
+            startQuiz: () => {
+                document.getElementById('intro-page').classList.add('hidden');
+                document.getElementById('mcq-page').classList.remove('hidden');
+                app.renderQuestion();
+            },
+
+            renderQuestion: () => {
+                const q = mcqData[app.currentQIndex];
+                
+                // Update Progress
+                const percent = ((app.currentQIndex) / mcqData.length) * 100;
+                document.getElementById('progress-bar').style.width = `${percent}%`;
+                document.getElementById('question-count').innerText = `ข้อที่ ${app.currentQIndex + 1}/${mcqData.length}`;
+
+                // Render UI
+                const container = document.getElementById('question-container');
+                container.innerHTML = `
+                    <div class="question-text">${q.q}</div>
+                    <div class="options-grid">
+                        ${q.options.map((opt, idx) => `
+                            <label class="option-label" id="opt-${idx}" onclick="app.checkAnswer(${idx})">
+                                <input type="radio" name="q" value="${idx}">
+                                ${['ก', 'ข', 'ค', 'ง'][idx]}. ${opt}
+                            </label>
+                        `).join('')}
+                    </div>
+                `;
+
+                // Reset state
+                document.getElementById('feedback-container').style.display = 'none';
+                document.getElementById('next-btn').classList.add('hidden');
+                
+                // Enable clicks
+                const labels = document.querySelectorAll('.option-label');
+                labels.forEach(l => l.style.pointerEvents = 'auto');
+            },
+
+            checkAnswer: (selectedIndex) => {
+                const q = mcqData[app.currentQIndex];
+                const feedback = document.getElementById('feedback-container');
+                const nextBtn = document.getElementById('next-btn');
+
+                // Disable further clicks
+                const labels = document.querySelectorAll('.option-label');
+                labels.forEach(l => l.style.pointerEvents = 'none');
+
+                // Highlight Selected
+                const selectedLabel = document.getElementById(`opt-${selectedIndex}`);
+                
+                if (selectedIndex === q.answer) {
+                    app.score++;
+                    feedback.className = "feedback correct";
+                    feedback.innerHTML = `<strong>✅ ถูกต้อง! เก่งมาก</strong><div class="explanation">${q.explain}</div>`;
+                    selectedLabel.style.backgroundColor = "#d4edda";
+                    selectedLabel.style.borderColor = "#28a745";
+                } else {
+                    feedback.className = "feedback wrong";
+                    feedback.innerHTML = `<strong>❌ ยังไม่ใช่ครับ</strong><br>ข้อที่ถูกคือ: ${['ก', 'ข', 'ค', 'ง'][q.answer]}<div class="explanation">${q.explain}</div>`;
+                    selectedLabel.style.backgroundColor = "#f8d7da";
+                    selectedLabel.style.borderColor = "#dc3545";
+                    // Highlight correct one softly
+                    document.getElementById(`opt-${q.answer}`).style.border = "2px solid #28a745";
+                }
+
+                feedback.style.display = 'block';
+                nextBtn.classList.remove('hidden');
+            },
+
+            nextQuestion: () => {
+                app.currentQIndex++;
+                if (app.currentQIndex < mcqData.length) {
+                    app.renderQuestion();
+                } else {
+                    // Go to Matching Section
+                    document.getElementById('mcq-page').classList.add('hidden');
+                    document.getElementById('matching-page').classList.remove('hidden');
+                    app.renderMatching();
+                }
+            },
+
+            renderMatching: () => {
+                const container = document.getElementById('matching-container');
+                let html = '';
+                
+                matchingData.forEach((item, index) => {
+                    let optionsHtml = `<option value="">-- เลือกคำตอบ --</option>`;
+                    matchingOptions.forEach(opt => {
+                        optionsHtml += `<option value="${opt.val}">${opt.text}</option>`;
+                    });
+
+                    html += `
+                        <div class="matching-item" id="match-item-${index}">
+                            <div style="font-weight: 600; margin-bottom: 5px;">ข้อที่ ${index + 1}. ${item.text}</div>
+                            <select id="match-select-${index}">${optionsHtml}</select>
+                            <div class="explanation hidden" id="match-msg-${index}" style="margin-top: 5px; color: #d9534f; font-size: 0.9rem;"></div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            },
+
+            checkMatching: () => {
+                let correctCount = 0;
+
+                matchingData.forEach((item, index) => {
+                    const select = document.getElementById(`match-select-${index}`);
+                    const msg = document.getElementById(`match-msg-${index}`);
+                    const userVal = select.value;
+                    const itemDiv = document.getElementById(`match-item-${index}`);
+
+                    // Logic Update: Check immediately, treat empty as wrong/reveal answer
+                    if (userVal === item.answer) {
+                        correctCount++;
+                        select.style.border = "2px solid #28a745";
+                        select.style.backgroundColor = "#d4edda";
+                        msg.classList.add('hidden');
+                        itemDiv.style.borderLeft = "none";
+                    } else {
+                        // Wrong OR Empty -> Show Answer
+                        select.style.border = "2px solid #dc3545";
+                        select.style.backgroundColor = "#f8d7da";
+                        msg.innerText = `เฉลย: ${matchingOptions.find(o => o.val === item.answer).text}`;
+                        msg.classList.remove('hidden');
+                        itemDiv.style.borderLeft = "none";
+                    }
+                    select.disabled = true; // Lock input
+                });
+
+                // Update score logic for Part 2
+                app.score += correctCount;
+                
+                document.getElementById('check-matching-btn').classList.add('hidden');
+                document.getElementById('next-to-essay-btn').classList.remove('hidden');
+                
+                // Smooth scroll to bottom
+                document.getElementById('next-to-essay-btn').scrollIntoView({ behavior: 'smooth' });
+            },
+
+            goToEssay: () => {
+                document.getElementById('matching-page').classList.add('hidden');
+                document.getElementById('essay-page').classList.remove('hidden');
+            },
+
+            // New Function for Hint
+            toggleHint: () => {
+                const hintBox = document.getElementById('essay-hint-box');
+                if (hintBox.style.display === 'none') {
+                    hintBox.style.display = 'block';
+                    document.getElementById('hint-btn').innerText = "ซ่อนคำใบ้";
+                } else {
+                    hintBox.style.display = 'none';
+                    document.getElementById('hint-btn').innerText = "ขอดูคำใบ้ 🤫";
+                }
+            },
+
+            showEssayGuide: () => {
+                document.getElementById('essay-feedback').style.display = 'block';
+                document.getElementById('show-essay-guide-btn').classList.add('hidden');
+                document.getElementById('hint-btn').classList.add('hidden'); // Hide hint btn when done
+                document.getElementById('finish-btn').classList.remove('hidden');
+                document.getElementById('essay-answer').disabled = true;
+                document.getElementById('essay-hint-box').style.display = 'none'; // Hide hint box
+            },
+
+            finishQuiz: () => {
+                document.getElementById('essay-page').classList.add('hidden');
+                document.getElementById('summary-page').classList.remove('hidden');
+                
+                const finalScore = app.score;
+                document.getElementById('final-score').innerText = finalScore;
+
+                let msg = "";
+                if (finalScore >= 32) msg = "สุดยอดมาก! คะแนนระดับเทพเลย เตรียมสอบได้สบาย";
+                else if (finalScore >= 20) msg = "ทำได้ดีมาก! ทบทวนจุดที่ผิดอีกนิด สอบผ่านฉลุย";
+                else msg = "ไม่เป็นไรนะ! ยิ่งผิดเยอะยิ่งดี จะได้จำแม่นขึ้น ลองทำใหม่อีกรอบนะ";
+                
+                document.getElementById('encouragement-text').innerText = msg;
+            }
+        };
+    </script>
+</body>
+</html>
